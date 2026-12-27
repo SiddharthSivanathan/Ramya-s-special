@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* One dominant ground (rice cream) with near-black earth for the cinematic chapters.
+   Chilli, turmeric and olive appear only where a spice, a state or an action calls for them.
+   Bean orange belongs to the logo and to small signals such as progress and underlines. */
+@theme {
+  --color-bean: #e35f27;
+  --color-ember: #b5431a;
+  --color-chilli: #8e1d12;
+  --color-turmeric: #e6a62b;
+  --color-cream: #f7f0e3;
+  --color-sand: #eaddc4;
+  --color-bark: #1d120c;
+  --color-bark-soft: #66503f;
+  --color-leaf: #4a5426;
+  --color-earth: #43200f;
+  --font-serif: var(--font-instrument), var(--font-noto-serif-tamil), Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-mukta), system-ui, sans-serif;
+  --font-label: var(--font-dm), var(--font-mukta), system-ui, sans-serif;
+  --breakpoint-nav: 80rem;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html { scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-cream); color: var(--color-bark); font-family: var(--font-sans); font-size: 1.0313rem; line-height: 1.68; overflow-x: clip; }
+  h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.018em; line-height: 1; text-wrap: balance; }
+  nav, button, label, select, figcaption, dt, th { font-family: var(--font-label); }
+  p { text-wrap: pretty; }
+  .grid > * { min-width: 0; }
+  :lang(ta) { font-variant-numeric: tabular-nums; }
+  :lang(ta) :is(h1, h2, h3, .serif) { line-height: 1.32; letter-spacing: 0; overflow-wrap: break-word; }
+  :focus-visible { outline: 3px solid var(--color-turmeric); outline-offset: 4px; }
+  ::selection { background: var(--color-turmeric); color: var(--color-bark); }
+  button, summary { cursor: pointer; }
+  dialog { margin: 0; max-width: none; max-height: none; }
+}
+
+@utility wrap { width: min(100% - 2.5rem, 92rem); margin-inline: auto;
+  @media (width >= 64rem) { width: min(100% - 7rem, 92rem); } }
+@utility type-hero { font-size: clamp(3.3rem, 1.2rem + 8.6vw, 10.5rem); line-height: 0.88; letter-spacing: -0.03em; &:lang(ta) { font-size: clamp(2rem, 1.1rem + 3.9vw, 5rem); line-height: 1.24; letter-spacing: 0; } }
+@utility type-display { font-size: clamp(3.1rem, 1.5rem + 6.6vw, 8rem); line-height: 0.92; letter-spacing: -0.028em; &:lang(ta) { font-size: clamp(1.95rem, 1.2rem + 3vw, 4.2rem); line-height: 1.26; letter-spacing: 0; } }
+@utility type-1 { font-size: clamp(2.6rem, 1.5rem + 4.3vw, 5.6rem); line-height: 0.96; letter-spacing: -0.024em; &:lang(ta) { font-size: clamp(1.6rem, 1.1rem + 2.1vw, 3.1rem); line-height: 1.3; letter-spacing: 0; } }
+@utility type-2 { font-size: clamp(2.05rem, 1.5rem + 2.1vw, 3.5rem); line-height: 1.02; &:lang(ta) { font-size: clamp(1.45rem, 1.1rem + 1.3vw, 2.2rem); line-height: 1.32; } }
+@utility type-3 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 2rem); line-height: 1.12; &:lang(ta) { font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem); line-height: 1.36; } }
+@utility lede { font-size: clamp(1.1rem, 1.03rem + 0.35vw, 1.3rem); line-height: 1.6; }
+@utility label { font-family: var(--font-label); font-size: 0.95rem; font-weight: 500; line-height: 1.4; }
+@utility section { padding-block: clamp(5.5rem, 3.5rem + 7vw, 11rem); }
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.6rem 1.7rem;
+  border-radius: 999px; font-family: var(--font-label); font-weight: 600; font-size: 1rem; line-height: 1.25; text-align: center; border: 1px solid transparent;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+@utility btn-primary { background: var(--color-chilli); color: #fff; &:hover { background: var(--color-ember); } }
+@utility btn-line { border-color: currentColor; &:hover { background: var(--color-bark); border-color: var(--color-bark); color: var(--color-cream); } }
+@utility btn-ghost { border-color: rgb(247 240 227 / 0.6); color: var(--color-cream); &:hover { background: var(--color-cream); color: var(--color-bark); } }
+@utility btn-light { background: var(--color-cream); color: var(--color-bark); &:hover { background: var(--color-turmeric); } }
+/* Underline that redraws itself from the left on hover. */
+@utility link { font-family: var(--font-label); font-weight: 600; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1.5px; padding-bottom: 0.15em;
+  &:hover { animation: redraw 0.55s var(--ease-out-soft); } }
+@utility chip { position: relative; min-height: 2.75rem; padding: 0.4rem 0; margin-right: 1.6rem; font-weight: 500; line-height: 1.3; white-space: nowrap; opacity: 0.68; transition: opacity 0.25s;
+  &::after { content: ""; position: absolute; inset: auto 0 0.35rem; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease-out-soft); }
+  &:hover { opacity: 1; }
+  &[aria-pressed="true"] { opacity: 1; &::after { transform: none; } } }
+@utility no-bar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility bean-mask { mask: url(/brand/bean.svg) center / 100% 100% no-repeat; }
+@utility field { width: 100%; min-height: 3.25rem; padding: 0.6rem 0; border: 0; border-bottom: 1.5px solid #9a826c; border-radius: 0; background: transparent; color: var(--color-bark); font-size: 1.06rem; transition: border-color 0.25s;
+  &:hover { border-color: var(--color-bark); } &:focus { outline: none; border-color: var(--color-ember); box-shadow: 0 1.5px 0 var(--color-ember); }
+  &[aria-invalid="true"] { border-color: #a3150b; }
+  &:is(select) { appearance: none; padding-right: 2rem; text-overflow: ellipsis; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d120c' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.1rem center / 1.1rem; option { color: #1d120c; background: #fff; } } }
+
+/* Stacked images that crossfade; the active one also eases inwards. */
+.stack > * { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+.stack > [data-on="true"] { opacity: 1; }
+.stack img { transition: transform 2.4s var(--ease-out-soft); transform: scale(1.09); }
+.stack > [data-on="true"] img { transform: none; }
+
+/* Hero slides: a slow camera push for as long as the slide is up. */
+.hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.6s ease, visibility 0s 1.6s; }
+.hero-slide[data-on="true"] { opacity: 1; visibility: visible; transition: opacity 1.6s ease; }
+.hero-line { display: block; overflow: clip; overflow-clip-margin: 0.08em; }
+
+/* Texture seen through the drifting parallax frame needs a little spare height. */
+[data-drift] > img { scale: 1.18; }
+
+/* About page: each kolam is drawn when the story line reaches it. */
+.kolam path { stroke-dashoffset: var(--rest); }
+.story[data-live] [data-stop] .kolam path { transition: stroke-dashoffset 2.6s cubic-bezier(0.45, 0, 0.3, 1); }
+.story[data-live] [data-stop]:not([data-on]) .kolam path { stroke-dashoffset: 1.21; }
+
+/* About page: patterns from Tamil craft (components/about/Tradition.tsx). */
+.arch-mask { mask: url(/brand/arch.svg) center / 100% 100% no-repeat; }
+.saree-border { height: 2.9rem; background: var(--color-chilli) url(/brand/saree-border.svg) center bottom / auto 100% repeat-x; }
+.painting-frame { padding: 0.95rem; border: 2px solid #dca63f; background: radial-gradient(circle, #dca63f 0 0.13rem, transparent 0.15rem) center / 0.95rem 0.95rem round var(--color-chilli); box-shadow: 0 1.4rem 2.6rem -1.2rem rgb(29 18 12 / 0.45); }
+
+/* Homepage welcome: the faded word behind the brand name, sized to its column. */
+.ghost { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-size: 28cqw; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; color: var(--color-sand); user-select: none; pointer-events: none;
+  &:lang(ta) { font-size: 18.2cqw; } }
+
+/* Recipes: a steel thali that turns. --face is where the chosen bowl comes to rest, beside the recipe text. */
+.thali { --face: 90deg; background: radial-gradient(circle, #fffdf9 0 46%, #f4eee3 47% 66%, #fcf9f3 69%); box-shadow: inset 0 0 0 1px #dccfb8, inset 0 0 0 0.55rem #fff, inset 0 0 0 calc(0.55rem + 1px) #e6dcc9, 0 2.5rem 4rem -2.5rem rgb(29 18 12 / 0.35);
+  @media (width >= 64rem) { --face: 0deg; } }
+.thali-plate, .plate { box-shadow: 0 0 0 0.4rem #fff, 0 0 0 calc(0.4rem + 1px) #dccfb8, 0 1.4rem 2.2rem -0.8rem rgb(29 18 12 / 0.45); }
+.thali-ring { transform: rotate(calc(var(--face) + var(--turn))); transition: transform 1s var(--ease-out-soft); }
+.thali-seat { position: absolute; left: 41%; top: 41%; width: 18%; height: 18%; transform: rotate(var(--a)) translateX(209%); }
+.thali-bowl { transform: rotate(calc(-1 * (var(--a) + var(--face) + var(--turn)))); box-shadow: 0 0 0 2px #fff, 0 0 0 3px #d3c6ae, 0 0.7rem 1rem -0.4rem rgb(29 18 12 / 0.45); transition: transform 1s var(--ease-out-soft), scale 0.35s, opacity 0.4s, filter 0.4s, box-shadow 0.35s;
+  &:hover:enabled { scale: 1.08; }
+  &[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--color-leaf), 0 0.7rem 1rem -0.4rem rgb(29 18 12 / 0.45); } }
+
+/* The process and product journeys move sideways: pinned on large screens, swiped on small ones. */
+.side-track { display: flex; }
+
+@keyframes redraw { from { background-size: 0 1.5px; } to { background-size: 100% 1.5px; } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes line-up { from { transform: translateY(108%); } }
+@keyframes push { from { transform: scale(1.02); } to { transform: scale(1.16); } }
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pack-up { from { transform: translateY(60%); opacity: 0; } }
+
+@keyframes hero-pack { from { transform: translateY(105%); } }
+@keyframes hero-swap { 0%, 42% { opacity: 0; } 52%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hero-bg { to { transform: translateY(16%); } }
+@keyframes hero-packs { to { transform: translateY(9%); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pack { animation: hero-pack 1.15s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
+  .hero-swap { animation: hero-swap 20s ease-in-out infinite; }
+  @supports (animation-timeline: scroll()) {
+    .hero-bg { animation: hero-bg linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
+    .hero-packs { animation: hero-packs linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
+  }
+  .enter { animation: rise 1s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
+  .page-in { animation: fade 0.6s ease-out; }
+  .hero-slide[data-on="true"] .push { animation: push 9s linear both; }
+  .hero-line > span { display: block; animation: line-up 1.15s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
+  .pack-up { animation: pack-up 1.3s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
+  .hero-fill { animation: fill var(--hold) linear both; }
+  .hero-fill[data-paused="true"] { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-drift] > img { scale: 1; }
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Category stage: the new colour floods outwards from the dish. */
+.stage-flood { animation: stage-flood 1.15s cubic-bezier(0.65, 0, 0.18, 1) both; }
+@keyframes stage-flood { from { clip-path: circle(0% at 50% 78%); } to { clip-path: circle(125% at 50% 78%); } }
+@media (prefers-reduced-motion: reduce) { .stage-flood { animation: none; } }
