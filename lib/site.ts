@@ -5,11 +5,16 @@
  */
 import type { L } from "./i18n";
 
+/** The public address: your own domain once NEXT_PUBLIC_SITE_URL is set, otherwise the one Vercel gives the live site. */
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const chosen = process.env.NEXT_PUBLIC_SITE_URL;
+const url = chosen && !(vercelHost && chosen.includes("localhost")) ? chosen : vercelHost ? `https://${vercelHost}` : "http://localhost:3000";
+
 type Certification = { name: string; licence: string; image: string };
 
 export const site = {
   name: "Ramya's Special",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  url: url.replace(/\/$/, ""),
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "") || null,
   phone: null as string | null,
   email: null as string | null,

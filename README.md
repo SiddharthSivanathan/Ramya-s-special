@@ -33,7 +33,7 @@ and open http://localhost:3000. Pages update as you save.
 
 | Variable | Needed for |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical links, sitemap, share previews |
+| `NEXT_PUBLIC_SITE_URL` | Canonical links, sitemap, share previews. On Vercel, set it only when you add your own domain |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp recipient, digits only with country code. Until set, links open with the message ready but no recipient |
 | `DATABASE_URL` | Storing enquiries |
 | `RESEND_API_KEY`, `ENQUIRY_EMAIL_TO`, `ENQUIRY_EMAIL_FROM` | Enquiry emails. The sender must be on a domain verified in Resend |
