@@ -13,8 +13,8 @@ import { nav } from "./nav";
 import { SearchDialog } from "./SearchDialog";
 import { Logo, SocialIcon, Socials } from "./ui";
 
-/** Pages that open on a dark photograph, where the bar starts transparent. */
-const OVER_PHOTO = /^\/(brand)?$/;
+/** Pages where the bar starts transparent: the homepage opens on a sunlit wall, Brand on a dark photograph. */
+const OVER_HERO = /^\/(brand)?$/;
 export function Header({ lang }: { lang: Lang }) {
   const t = pick(lang);
   const path = barePath(usePathname());
@@ -56,7 +56,7 @@ export function Header({ lang }: { lang: Lang }) {
     };
   }, [menu, drop]);
 
-  const clear = OVER_PHOTO.test(path) && !scrolled && !menu && !drop;
+  const clear = OVER_HERO.test(path) && !scrolled && !menu && !drop;
   const active = (p: string) => (p === "/" ? path === "/" : path === p || path.startsWith(`${p}/`));
   const other: Lang = lang === "en" ? "ta" : "en";
   const iconBtn = "grid size-11 place-items-center rounded-full transition-colors hover:bg-current/12";
@@ -67,7 +67,7 @@ export function Header({ lang }: { lang: Lang }) {
   );
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-300 ${clear ? "text-white" : "bg-cream text-bark shadow-[0_1px_0_rgb(29_18_12/0.12)]"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-300 ${clear ? (path === "/" ? "text-bark" : "text-white") : "bg-cream text-bark shadow-[0_1px_0_rgb(29_18_12/0.12)]"}`}>
       <a href="#main" className="absolute left-4 top-2 z-10 -translate-y-20 rounded bg-bark px-4 py-2 text-white focus:translate-y-0">{t("Skip to content", "உள்ளடக்கத்திற்குச் செல்")}</a>
       <div className={`mx-auto flex w-[min(100%-2rem,96rem)] items-center gap-4 transition-[height] duration-300 ${scrolled ? "h-[4.25rem]" : "h-[5.25rem]"}`}>
         <Link href={href(lang, "/")} aria-label={t("Ramya's Special, home", "Ramya's Special, முகப்பு")} className="shrink-0">

@@ -57,3 +57,5 @@ The loose spices in `public/images/spices` (homepage welcome section) are cut ou
 
 The round dishes in `public/images/dishes` (homepage category stage) are cut from `sambar-idli`, `fish-curry`, `spice-trays`,
 `turmeric-bowl` and `idli-leaf`; the brass rims on the masala box and the idli are drawn.
+
+The palm shadow on the homepage hero (`public/images/palm-shadow.webp`) is drawn for this site.

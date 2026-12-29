@@ -76,6 +76,21 @@
 .stack img { transition: transform 2.4s var(--ease-out-soft); transform: scale(1.09); }
 .stack > [data-on="true"] img { transform: none; }
 
+/* Homepage hero: a sunlit wall. --s is the height of the middle pack; everything on the stands is measured from it. */
+.hero { --s: min(51vw, 34svh, 22rem); background: radial-gradient(120% 90% at 18% 0%, #fbeccd 0%, #f3dcb2 48%, #ebca97 100%);
+  @media (width >= 64rem) { --s: min(43svh, 24vw, 30rem); } }
+.hero-title { font-size: min(15.4vw, 6.6rem); line-height: 0.9; letter-spacing: -0.03em;
+  @media (width >= 64rem) { font-size: min(10.4vw, 17svh, 12rem); }
+  &:lang(ta) { font-size: min(8.4vw, 3.4rem); line-height: 1.28; letter-spacing: 0;
+    @media (width >= 64rem) { font-size: min(5.6vw, 9.6svh, 6.4rem); } } }
+.hero-title .hero-line { padding-bottom: 0.24em; margin-bottom: -0.24em; }
+@media (width < 64rem) { .hero-title .hero-line, .hero-title .hero-line > span { display: inline; animation: none; } }
+.hero-shade { mix-blend-mode: multiply; opacity: 0.36; transform-origin: 100% 0; pointer-events: none; }
+.hero-sun { background: radial-gradient(circle at 50% 40%, #f6c04d, #ec9f3a 70%, #e58c33); }
+.hero-pouch { filter: drop-shadow(-0.5rem 0.5rem 0.7rem rgb(90 36 10 / 0.35)); }
+.hero-plinth { background: linear-gradient(90deg, #a5472a 0%, #c9653d 34%, #d87a4d 62%, #b9552f 100%); border-radius: 0 0 50% 50% / 0 0 8% 8%;
+  &::before { content: ""; position: absolute; inset: calc(var(--s) * -0.055) 0 auto; height: calc(var(--s) * 0.11); border-radius: 50%; background: radial-gradient(60% 70% at 42% 55%, #b8603a 0%, #e08d62 70%, #e79b70 100%); } }
+
 /* Hero slides: a slow camera push for as long as the slide is up. */
 .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.6s ease, visibility 0s 1.6s; }
 .hero-slide[data-on="true"] { opacity: 1; visibility: visible; transition: opacity 1.6s ease; }
@@ -120,16 +135,19 @@
 @keyframes pack-up { from { transform: translateY(60%); opacity: 0; } }
 
 @keyframes hero-pack { from { transform: translateY(105%); } }
-@keyframes hero-swap { 0%, 42% { opacity: 0; } 52%, 92% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes hero-bg { to { transform: translateY(16%); } }
-@keyframes hero-packs { to { transform: translateY(9%); } }
+@keyframes hero-sun { from { transform: translateY(46%) scale(0.8); opacity: 0; } }
+@keyframes hero-sway { from { transform: rotate(-1.6deg) scale(1.02); } to { transform: rotate(2.2deg) scale(1.05); } }
+@keyframes hero-glow { from { opacity: 0; } }
+@keyframes hero-set { to { translate: 0 26%; } }
+@keyframes hero-lift { to { translate: 0 -14%; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-pack { animation: hero-pack 1.15s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
-  .hero-swap { animation: hero-swap 20s ease-in-out infinite; }
+  .hero-stand { animation: hero-pack 1.25s var(--ease-out-soft) var(--d, 0ms) both; }
+  .hero-sun { animation: hero-sun 1.9s var(--ease-out-soft) 0.2s both; }
+  .hero-shade { animation: hero-sway 9s ease-in-out infinite alternate, hero-glow 1.8s ease-out; }
   @supports (animation-timeline: scroll()) {
-    .hero-bg { animation: hero-bg linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
-    .hero-packs { animation: hero-packs linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
+    .hero-sun { animation: hero-sun 1.9s var(--ease-out-soft) 0.2s both, hero-set linear both; animation-timeline: auto, scroll(); animation-range: normal, 0 100svh; }
+    .hero-title { animation: hero-lift linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
   }
   .enter { animation: rise 1s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
   .page-in { animation: fade 0.6s ease-out; }
